@@ -9,7 +9,7 @@ series_order: 1
 ---
 
 {{< alert cardColor="#2d8659" icon="circle-info" iconColor="white" textColor="white">}}
-This project sits at the crossroads of electronics, signal processing and music. If you want to dig deeper into plant electrophysiology before reading on, there's a good general overview on [plant bioelectricity](https://en.wikipedia.org/wiki/Bioelectricity) to get you started.
+This project sits at the crossroads of electronics, signal processing and music. If you want to dig deeper into plant electrophysiology before reading on, there's a good general overview on [plant bioelectricity](https://en.wikipedia.org/wiki/Bioelectricity) to get you allo started.
 {{< /alert >}}
 
 ## Introduction: Giving a Plant a Voice
