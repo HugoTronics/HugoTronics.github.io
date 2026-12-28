@@ -1,0 +1,1 @@
+{{- $file := .Page.Resources.GetMatch .Destination -}}<a href="{{ if $file }}{{ $file.RelPermalink }}{{else}}{{ .Destination | safeURL }}{{ end }}"{{ with .Title }} title="{{.}}"{{ end }}>{{ .Text | safeHTML }}</a>

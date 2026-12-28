@@ -1,0 +1,16 @@
+{{- $meta := dict "cat" "Electronics" "title" .Title "image" "/workshop/pics/about.jpg" "topics" "Electronics" "blurb" (.Summary | plainify) "short" .Title -}}
+{{- $path := "" -}}{{- with .File -}}{{- $path = .Path -}}{{- end -}}
+{{- if eq .Params.project "vhf" -}}
+ {{- $meta = dict "cat" "Antennas" "title" "Low-profile VHF ferrite dipole" "short" "VHF ferrite dipole" "image" (.Resources.GetMatch "field.jpg").RelPermalink "topics" "Antennas · 3D printing" "blurb" "A low-profile antenna built over a one-metre ground plane, tested with a NanoVNA and a 215 MHz source." "repo" .Params.repo -}}
+{{- else if in $path "Plant song" -}}
+ {{- $meta = dict "cat" "Electronics" "title" "Turning plant signals into music" "short" "Plant bio-sonification" "image" "/workshop/pics/plant.jpg" "topics" "Electronics · Embedded" "blurb" "From a pair of electrodes on a leaf to an Arduino, a Raspberry Pi and a MIDI synth." -}}
+{{- else if in $path "Wifi antenna" -}}
+ {{- $meta = dict "cat" "Antennas" "title" "2.4 GHz Wi-Fi patch antenna" "short" "Wi-Fi patch antenna" "image" "/workshop/pics/patch.jpg" "topics" "Antennas · 3D printing" "blurb" "Designing a copper patch in CST, milling it on FR4 and checking the match at the bench." "repo" "https://github.com/HugoTronics/WiFi-Patch-Antenna-Project" -}}
+{{- else if in $path "DIY Rasp" -}}
+ {{- $meta = dict "cat" "Embedded" "title" "Android Auto on a Raspberry Pi 3" "short" "Android Auto" "image" "/workshop/pics/pi.jpg" "topics" "Embedded · 3D printing" "blurb" "A touchscreen, a printed mount and a Raspberry Pi brought Android Auto to my dashboard." -}}
+{{- else if in $path "phoenix-format-one" -}}
+ {{- $meta = dict "cat" "Antennas" "title" "4G/5G antipodal Vivaldi antenna" "short" "Antipodal Vivaldi" "image" "/workshop/pics/vivaldi.jpg" "topics" "Antennas · 3D printing" "blurb" "A broadband PCB antenna for mobile reception, from simulation to a field test." "repo" "https://github.com/HugoTronics/Vivaldi-Antipodal-Antenna-Design" -}}
+{{- else -}}
+ {{- with .Resources.GetMatch "featured*" -}}{{- $meta = merge $meta (dict "image" .RelPermalink) -}}{{- end -}}
+{{- end -}}
+{{- return $meta -}}

@@ -1,0 +1,10 @@
+<div class="scan" data-scans>
+<div class="scan-select"><span class="code">215 MHz</span><div class="modes" aria-label="Spectrum photograph">{{ range $i := slice "A" "B" "C" }}<button type="button" aria-pressed="{{ if eq $i "A" }}true{{ else }}false{{ end }}" data-scan="{{ $i }}">{{ $i }}</button>{{ end }}</div></div>
+{{ range $scan := slice (slice "A" "−61" "−86" "−10" "25") (slice "B" "−60" "−86" "−10" "26") (slice "C" "−67" "−76" "0" "9") }}
+{{ $id := index $scan 0 }}{{ $image := $.Page.Resources.GetMatch (printf "trace-%s.jpg" (lower $id)) }}
+<div class="scan-panel" data-panel="{{ $id }}">
+<figure><img loading="lazy" src="{{ $image.RelPermalink }}" alt="Spectrum {{ $id }} from 175 to 225 MHz"></figure>
+<div class="readings"><div>Peak<b>≈ {{ index $scan 1 }} dBm</b></div><div>Background<b>≈ {{ index $scan 2 }} dBm</b></div><div>Difference<b>≈ {{ index $scan 4 }} dB</b></div></div>
+<p class="scan-note"><strong>Screen {{ $id }}</strong> · {{ index $scan 3 }} dBm reference · {{ if eq $id "C" }}Ground plane probably facing the source.{{else}}Orientation unrecorded.{{end}}</p>
+</div>{{ end }}
+</div>

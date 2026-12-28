@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ with .Site.GetPage "/posts/vhf-ferrite-dipole" }}
+<section class="hero shell">
+<div class="intro">
+<p class="code eyebrow"><i></i>Featured project</p>
+<h1>VHF ferrite<br><span class="space">&nbsp;</span>dipole<span>.</span></h1>
+<p class="lead">I built a low-profile receiving antenna with ferrite, 3D-printed supports and copper tape, then tested it outdoors at 215 MHz.</p>
+<div class="actions"><a class="primary" href="{{.RelPermalink}}">Read the build {{ partial "symbol.html" "arrow" }}</a><a href="{{.Params.repo}}" class="textlink">{{ partial "symbol.html" "github" }}Repository</a></div>
+</div>
+<div class="gallery" aria-label="VHF project photos" aria-roledescription="carousel" role="region">
+<div class="reel">
+{{ $page := . }}
+{{ range $i, $item := slice (slice "copper.jpg" "Copper on the printed frame") (slice "installed.jpg" "The assembled dipole") (slice "bridge.jpg" "Printed support on the bench") (slice "assembly.jpg" "One-metre ground plane") (slice "vna.jpg" "Checking the match") }}
+{{ $res := $page.Resources.GetMatch (index $item 0) }}
+<img src="{{ $res.RelPermalink }}" alt="{{ index $item 1 }}" {{ if eq $i 0 }}fetchpriority="high"{{ else }}hidden loading="lazy"{{ end }}>
+{{ end }}
+</div>
+<button class="expand" aria-label="Enlarge project image">{{ partial "symbol.html" "expand" }}</button>
+<div class="slidebar"><span class="code"><b>01</b> / 05</span><span class="caption" aria-live="polite">Copper on the printed frame</span><div><button aria-label="Previous photograph" data-step="-1">{{ partial "symbol.html" "left" }}</button><button aria-label="Next photograph" data-step="1">{{ partial "symbol.html" "right" }}</button></div></div>
+</div>
+</section>
+{{ end }}
+{{ partial "archive.html" . }}
+<section class="shell byline"><p class="eyebrow code"><i></i>Behind the bench</p><div><h2>Hi, I’m Hugo.</h2><p class="lead">I’m an embedded systems student in Lorient, France, with a background in RF and microwave electronics. I document what I build and what the instruments actually show.</p><a class="textlink" href="/about/">More about me {{ partial "symbol.html" "arrow" }}</a></div></section>
+{{ end }}

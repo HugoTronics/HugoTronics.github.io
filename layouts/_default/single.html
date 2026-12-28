@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ if eq .Params.profile true }}
+<article class="shell about">
+<p class="code eyebrow"><i></i>About</p><h1>Hi, I’m Hugo<span>.</span></h1>
+<p class="lead">RF electronics, embedded systems and the hardware in between.</p>
+<div class="about-cover"><img src="/workshop/pics/about.jpg" alt="A hand-built copper circuit and coaxial connector on the workbench"></div>
+<div class="story">{{.Content}}</div></article>
+{{ else }}
+{{ $meta := partial "buildinfo.html" . }}
+<article class="shell article">
+<header class="posthead"><a href="/posts/" class="back">{{partial "symbol.html" "back"}}All projects</a>
+<p class="code postmeta">{{$meta.cat}}<span>/</span>{{.Date.Format "2 Jan 2006"}}<span>/</span>{{.ReadingTime}} min read</p>
+<h1>{{$meta.title}}<span>.</span></h1><p class="lead">{{.Params.summary}}</p>
+{{with $meta.repo}}<a href="{{.}}" class="textlink">{{partial "symbol.html" "github"}}Project files on GitHub {{partial "symbol.html" "out"}}</a>{{end}}
+</header>
+<div class="post-photo"><img fetchpriority="high" src="{{ $meta.image }}" alt="{{ $meta.short }}"></div>
+<div class="reading">
+<aside class="toc"><div class="toc-pin"><p class="code">In this build</p>{{ .TableOfContents }}<a href="#top" class="backtop">↑ Back to top</a></div></aside>
+<div class="story">{{.Content}}
+<div class="taglist">{{range .GetTerms "tags"}}<a href="{{.RelPermalink}}">{{.LinkTitle}}</a>{{ end }}</div>
+</div></div>
+{{with .PrevInSection }}{{ $other := partial "buildinfo.html" . }}<a class="next" href="{{.RelPermalink}}"><span><small class="code">Previous project</small><strong>{{ $other.title }}</strong></span>{{ partial "symbol.html" "arrow" }}</a>{{end}}
+</article>
+{{ end }}
+{{end}}

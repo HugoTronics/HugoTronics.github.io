@@ -1,0 +1,2 @@
+{{- $img := .Page.Resources.GetMatch .Destination -}}
+<figure><img src="{{ if $img }}{{ $img.RelPermalink }}{{ else }}{{ .Destination | safeURL }}{{end}}" alt="{{ .Text | plainify }}" loading="lazy">{{ with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>

@@ -1,0 +1,3 @@
+{{ define "main" }}
+<section class="shell tags"><h1>{{.Title}}<span>.</span></h1><div class="taglist">{{range .Data.Terms.Alphabetical}}<a href="{{.Page.RelPermalink}}">{{ .Page.LinkTitle }} <b>{{.Count}}</b></a>{{ end }}</div></section>
+{{end}}

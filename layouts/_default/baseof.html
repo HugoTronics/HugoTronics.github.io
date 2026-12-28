@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}HugoTronics · RF &amp; embedded systems{{ else }}{{ .Title }} · HugoTronics{{ end }}</title>
+{{ $description := "A workbench journal on antennas, RF measurements, embedded systems and 3D printing." }}
+{{ if and .IsPage .Params.summary }}{{ $description = .Params.summary }}{{ end }}
+<meta name="description" content="{{ $description }}">
+<meta property="og:title" content="{{ if .IsHome }}HugoTronics{{ else }}{{.Title}}{{end}}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{.Permalink}}">
+{{ $pic := "/workshop/pics/about.jpg" }}{{ if eq .Section "posts" }}{{ if .IsPage }}{{ $meta := partial "buildinfo.html" . }}{{ $pic = $meta.image }}{{end}}{{end}}
+{{ if .IsHome }}{{ with .Site.GetPage "/posts/vhf-ferrite-dipole" }}{{ $pic = (.Resources.GetMatch "copper.jpg").RelPermalink }}{{end}}{{end}}
+<meta property="og:image" content="{{ $pic | absURL }}">
+<link rel="canonical" href="{{.Permalink}}">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="HugoTronics">
+<link rel="icon" href="/workshop/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/workshop/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<script>try{if(localStorage.getItem('ht-mode')==='light')document.documentElement.dataset.mode='light'}catch(e){}</script>
+<link rel="stylesheet" href="/workshop/site.css">
+<script defer src="/workshop/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="shell mast">
+<a href="/" class="wordmark" aria-label="HugoTronics home"><img src="/workshop/mark.svg" width="42" height="36" alt="">HugoTronics</a>
+<nav aria-label="Main"><a href="{{ if .IsHome }}#projects{{ else }}/posts/{{ end }}">Projects</a><a href="/about/">About</a><a class="gh" href="https://github.com/HugoTronics" aria-label="GitHub profile">{{ partial "symbol.html" "github" }}<span>GitHub</span></a></nav>
+<div class="tools"><button id="find" aria-label="Search articles" title="Search (/)">{{ partial "symbol.html" "search" }}</button><button id="mode" aria-label="Switch colour theme" title="Switch colour theme">{{ partial "symbol.html" "sun" }}{{ partial "symbol.html" "moon" }}</button></div>
+</header>
+<main id="content">{{ block "main" . }}{{ end }}</main>
+<footer class="shell bottom"><span>© {{ now.Year }} HugoTronics</span><div><a href="/tags/">Tags</a><a href="/series/">Series</a><a href="/index.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="searchBox" aria-label="Search projects"><div class="searchbar">{{ partial "symbol.html" "search" }}<input type="search" id="query" placeholder="Search projects and topics…" aria-label="Search projects and topics"><button data-close aria-label="Close search">{{ partial "symbol.html" "close" }}</button></div><div class="searchhits">
+{{ range where .Site.RegularPages "Section" "posts" }}{{ $meta := partial "buildinfo.html" . }}
+<a href="{{.RelPermalink}}" data-keys="{{.Title}} {{delimit .Params.tags " "}} {{$meta.blurb}}"><img src="{{$meta.image}}" alt="" loading="lazy"><span>{{$meta.title}}<small>{{$meta.topics}}</small></span>{{ partial "symbol.html" "out" }}</a>
+{{ end }}<p hidden id="nohits">No projects found. Try “VHF”, “Wi-Fi” or “Pi”.</p></div></dialog>
+<dialog id="large" aria-label="Full-size photograph"><button data-close aria-label="Close photograph">{{ partial "symbol.html" "close" }}</button><img alt=""><p></p></dialog>
+</body></html>

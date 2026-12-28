@@ -1,0 +1,6 @@
+<div class="pair">
+{{- range $i := slice "a" "b" }}
+{{- $image := $.Page.Resources.GetMatch ($.Get $i) }}
+<figure><img src="{{ $image.RelPermalink }}" loading="lazy" alt="{{ $.Get (printf "%sx" $i) }}"><figcaption>{{ $.Get (printf "%sc" $i) }}</figcaption></figure>
+{{- end }}
+</div>

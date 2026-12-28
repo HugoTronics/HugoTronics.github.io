@@ -1,0 +1,19 @@
+{{ $pages := where .Site.RegularPages "Section" "posts" }}
+{{ if or .IsHome .IsSection }}
+<section class="shell projects" id="projects">
+<div class="archive-top"><h2>Projects <sup>{{printf "%02d" (len $pages)}}</sup></h2>
+<div class="modes" aria-label="Filter projects">{{ range slice "All" "Antennas" "Electronics" "Embedded" "3D printing" }}<button data-filter="{{.}}" aria-pressed="{{if eq . "All"}}true{{else}}false{{end}}">{{ . }}</button>{{end}}</div></div>
+{{ else }}
+{{ $pages = .RegularPages }}<section class="shell projects" id="projects"><p class="eyebrow code"><i></i>{{.Data.Singular}}</p><div class="archive-top"><h1>{{.Title}}</h1></div>
+{{ end }}
+<div class="cards">
+{{ $all := .Paginate $pages.ByDate.Reverse (add (len $pages) 1) }}
+{{ range $all.Pages }}
+{{ $meta := partial "buildinfo.html" . }}
+<a href="{{.RelPermalink}}" class="card" data-topics="{{$meta.topics}}">
+<div class="paper"><img src="{{$meta.image}}" alt="" loading="lazy"></div>
+<div class="entry"><p class="code cardmeta"><span>{{$meta.cat}}</span><time datetime="{{.Date.Format "2006-01-02"}}">{{.Date.Format "Jan 2006"}}</time></p>
+<h3>{{$meta.title}}{{ partial "symbol.html" "out" }}</h3>
+<p>{{$meta.blurb}}</p></div></a>
+{{ end }}
+</div></section>
